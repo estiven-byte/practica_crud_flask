@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block titulo %}Error 404{% endblock %}
+
+{% block contenido %}
+
+<div class="alert alert-warning">
+
+    <h2>Error 404</h2>
+
+    <p>La pagina o el registro solicitado no existe.</p>
+
+</div>
+
+<a href="{{ url_for('inicio') }}"
+   class="btn btn-primary">
+
+    Volver al inicio
+
+</a>
+
+{% endblock %}

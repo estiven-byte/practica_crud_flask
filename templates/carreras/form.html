@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+    {% if id is none %}
+        Nueva carrera
+    {% else %}
+        Editar carrera
+    {% endif %}
+{% endblock %}
+
+{% block contenido %}
+
+{% if id is none %}
+
+    <h2>Registrar carrera</h2>
+
+{% else %}
+
+    <h2>Editar carrera</h2>
+
+{% endif %}
+
+<div class="row">
+
+    <div class="col-md-7">
+
+        <form method="POST" class="border rounded bg-white p-3" novalidate>
+
+            <div class="mb-3">
+
+                <label for="nombre" class="form-label">
+                    Nombre de la carrera
+                </label>
+
+                <input type="text"
+                       id="nombre"
+                       name="nombre"
+                       class="form-control"
+                       maxlength="100"
+                       value="{{ carrera.nombre }}"
+                       required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="descripcion" class="form-label">
+                    Descripcion
+                </label>
+
+                <textarea id="descripcion"
+                          name="descripcion"
+                          class="form-control"
+                          maxlength="255"
+                          rows="3">{{ carrera.descripcion or '' }}</textarea>
+
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Guardar
+            </button>
+
+            <a href="{{ url_for('listar_carreras') }}"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

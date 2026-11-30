@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+    {% if id is none %}
+        Nuevo estudiante
+    {% else %}
+        Editar estudiante
+    {% endif %}
+{% endblock %}
+
+{% block contenido %}
+
+{% if id is none %}
+
+    <h2>Registrar estudiante</h2>
+
+{% else %}
+
+    <h2>Editar estudiante</h2>
+
+{% endif %}
+
+{% if not carreras %}
+
+    <div class="alert alert-warning">
+
+        Primero debe registrar una carrera.
+
+        <a href="{{ url_for('crear_carrera') }}">
+            Registrar carrera
+        </a>
+
+    </div>
+
+{% endif %}
+
+<div class="row">
+
+    <div class="col-md-7">
+
+        <form method="POST" class="border rounded bg-white p-3" novalidate>
+
+            <div class="mb-3">
+
+                <label for="nombre" class="form-label">
+                    Nombre
+                </label>
+
+                <input type="text"
+                       id="nombre"
+                       name="nombre"
+                       class="form-control"
+                       maxlength="80"
+                       value="{{ estudiante.nombre }}"
+                       required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="apellido" class="form-label">
+                    Apellido
+                </label>
+
+                <input type="text"
+                       id="apellido"
+                       name="apellido"
+                       class="form-control"
+                       maxlength="80"
+                       value="{{ estudiante.apellido }}"
+                       required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="correo" class="form-label">
+                    Correo electronico
+                </label>
+
+                <input type="email"
+                       id="correo"
+                       name="correo"
+                       class="form-control"
+                       maxlength="120"
+                       value="{{ estudiante.correo }}"
+                       required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="carrera_id" class="form-label">
+                    Carrera
+                </label>
+
+                <select name="carrera_id"
+                        id="carrera_id"
+                        class="form-select"
+                        required>
+
+                    <option value="">
+                        Seleccione una carrera
+                    </option>
+
+                    {% if estudiante.carrera_id and
+                          (estudiante.carrera_id | string) not in ids_validos %}
+
+                        <option value="{{ estudiante.carrera_id }}" selected>
+                            Carrera no valida
+                        </option>
+
+                    {% endif %}
+
+                    {% for carrera in carreras %}
+
+                        <option value="{{ carrera.id }}"
+
+                            {% if carrera.id | string == estudiante.carrera_id | string %}
+                                selected
+                            {% endif %}>
+
+                            {{ carrera.nombre }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-success"
+                    {% if not carreras %}disabled{% endif %}>
+                Guardar
+            </button>
+
+            <a href="{{ url_for('listar_estudiantes') }}"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

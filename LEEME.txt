@@ -1,0 +1,85 @@
+PRACTICA NRO 2 - CRUD CON FLASK
+
+Universidad Mayor de San Andres
+Carrera de Informatica
+Materia: Programacion Web III
+Sigla: INF-133
+
+DESCRIPCION
+
+Sistema de gestion academica que permite administrar
+carreras y estudiantes mediante Flask y MySQL.
+
+REQUISITOS
+
+- Python 3.10 o superior.
+- XAMPP.
+- Flask.
+- mysql-connector-python.
+- Conexion a internet para cargar Bootstrap 5.
+
+INSTALACION
+
+1. Abrir XAMPP.
+2. Iniciar Apache y MySQL.
+3. Abrir phpMyAdmin.
+4. Importar el archivo academico.sql.
+   Si el archivo no crea la base de datos, crear
+   primero una base llamada academico.
+5. Abrir la carpeta del proyecto en Visual Studio Code.
+6. Crear el entorno virtual:
+
+   python -m venv venv
+
+7. Activar el entorno virtual:
+
+   .\venv\Scripts\Activate
+
+8. Instalar las dependencias:
+
+   python -m pip install -r requirements.txt
+
+9. Ejecutar la aplicacion:
+
+   python app.py
+
+10. Abrir el navegador e ingresar a:
+
+    http://127.0.0.1:5000
+
+CONFIGURACION DE LA BASE DE DATOS
+
+Host: localhost
+Puerto: 3306
+Usuario: root
+Contrasena: sin contrasena
+Base de datos: academico
+
+FUNCIONALIDADES
+
+- CRUD de carreras.
+- CRUD de estudiantes.
+- Relacion entre carreras y estudiantes.
+- Validacion de campos obligatorios.
+- Validacion de correos.
+- Control de registros duplicados.
+- Conteo de estudiantes por carrera.
+- Busqueda por apellido o correo.
+- Filtro por carrera.
+- Paginacion.
+- Detalle de carreras.
+- Pagina personalizada de error 404.
+- Consultas SQL parametrizadas.
+- Manejo de errores y transacciones.
+
+ESTRUCTURA
+
+app.py: rutas y logica de la aplicacion.
+db.py: conexion y consultas a MySQL.
+templates/: plantillas HTML.
+requirements.txt: dependencias del proyecto.
+academico.sql: base de datos exportada.
+
+OBSERVACION
+
+Proyecto desarrollado para ejecucion local con XAMPP.

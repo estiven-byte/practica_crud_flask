@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block titulo %}Detalle de carrera{% endblock %}
+
+{% block contenido %}
+
+<h2>Detalle de carrera</h2>
+
+<div class="border rounded bg-white p-3 mb-4">
+
+    <p>
+        <strong>ID:</strong> {{ carrera.id }}
+    </p>
+
+    <p>
+        <strong>Nombre:</strong> {{ carrera.nombre }}
+    </p>
+
+    <p>
+        <strong>Descripcion:</strong>
+        {{ carrera.descripcion or 'Sin descripcion' }}
+    </p>
+
+    <p>
+        <strong>Total de estudiantes:</strong>
+        {{ estudiantes | length }}
+    </p>
+
+</div>
+
+<h4>Estudiantes inscritos</h4>
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Correo</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for estudiante in estudiantes %}
+
+                <tr>
+
+                    <td>{{ estudiante.id }}</td>
+
+                    <td>{{ estudiante.nombre }}</td>
+
+                    <td>{{ estudiante.apellido }}</td>
+
+                    <td>{{ estudiante.correo }}</td>
+
+                </tr>
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="4" class="text-center">
+                        Esta carrera no tiene estudiantes registrados
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<a href="{{ url_for('listar_carreras') }}"
+   class="btn btn-secondary">
+    Volver
+</a>
+
+{% endblock %}
