@@ -79,7 +79,3 @@ db.py: conexion y consultas a MySQL.
 templates/: plantillas HTML.
 requirements.txt: dependencias del proyecto.
 academico.sql: base de datos exportada.
-
-OBSERVACION
-
-Proyecto desarrollado para ejecucion local con XAMPP.
