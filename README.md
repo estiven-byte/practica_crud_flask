@@ -2,10 +2,10 @@
 
 ## Datos del estudiante
 
-- **Apellidos:** [Colque Ticona]
-- **Nombres:** [Ever]
+- **Apellidos:** Colque Ticona
+- **Nombres:** Ever
 - **Paralelo:** B
-- **CI:** [13734041]
+- **CI:** 13734041
 - **Fecha:** 30/11/2026
 
 ## Descripción
